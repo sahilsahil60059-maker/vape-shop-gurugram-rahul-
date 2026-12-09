@@ -4,19 +4,19 @@ import { BannerSlider } from "@/components/ui/BannerSlider";
 import { MapPin, Truck, Sparkles, CheckCircle } from "lucide-react";
 
 const gurgaonNeighborhoods = [
-  { name: "DLF Phase 1-5", time: "25" },
-  { name: "Cyber City & Hub", time: "20" },
-  { name: "Golf Course Road", time: "25" },
-  { name: "Golf Course Ext", time: "30" },
-  { name: "Sector 29 Market", time: "25" },
-  { name: "Sector 43 & 44", time: "30" },
-  { name: "MG Road Area", time: "25" },
-  { name: "Sohna Road", time: "35" },
-  { name: "Ambience Island", time: "25" },
-  { name: "Sushant Lok 1-2", time: "30" },
-  { name: "Nirvana Country", time: "35" },
-  { name: "South City 1-2", time: "30" },
-  { name: "New Gurgaon (82-95)", time: "45" },
+  { name: "DLF Phase 1-5", time: "25", slug: "dlf-phase-1" },
+  { name: "Cyber City & Hub", time: "20", slug: "cyber-city" },
+  { name: "Golf Course Road", time: "25", slug: "golf-course-road" },
+  { name: "Golf Course Ext", time: "30", slug: "golf-course-extension" },
+  { name: "Sector 29 Market", time: "25", slug: "sector-29" },
+  { name: "Sector 43 & 44", time: "30", slug: "sector-43" },
+  { name: "MG Road Area", time: "25", slug: "mg-road" },
+  { name: "Sohna Road", time: "35", slug: "sohna-road" },
+  { name: "Ambience Island", time: "25", slug: "ambience-island" },
+  { name: "Sushant Lok 1-2", time: "30", slug: "sushant-lok-1" },
+  { name: "Nirvana Country", time: "35", slug: "nirvana-country" },
+  { name: "South City 1-2", time: "30", slug: "south-city-1" },
+  { name: "New Gurgaon (82-95)", time: "45", slug: "sector-82" },
 ];
 
 export function HeroSection() {
@@ -143,17 +143,18 @@ export function HeroSection() {
               </div>
             </div>
 
-            {/* Neighborhood Pills (Pin + Name + (Time in Mins)) - Compact */}
+            {/* Neighborhood Pills (Pin + Name + (Time in Mins)) - Clickable Internal SEO Links */}
             <div className="flex flex-wrap gap-1.5">
               {gurgaonNeighborhoods.map((loc) => (
-                <div
+                <Link
                   key={loc.name}
+                  href={`/locations/${loc.slug}`}
                   className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 hover:border-[#84cc16] hover:bg-white text-[11px] text-slate-800 shadow-2xs transition"
                 >
                   <span className="text-rose-500 text-[10px]">📍</span>
                   <span className="font-semibold text-[#192e42]">{loc.name}</span>
                   <span className="text-slate-500 font-medium text-[10px]">({loc.time})</span>
-                </div>
+                </Link>
               ))}
             </div>
 

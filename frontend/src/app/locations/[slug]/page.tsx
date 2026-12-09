@@ -110,7 +110,7 @@ export default async function LocationDetailPage({ params }: Props) {
   // Schema.org Structured Data
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "VapeStore",
+    "@type": "Store",
     "@id": `${seoConfig.siteUrl}/locations/${loc.slug}/#store`,
     "name": `Vape Shop ${loc.shortName} - Fast Delivery`,
     "alternateName": `Vape Store Near Me ${loc.shortName}`,

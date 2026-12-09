@@ -2,14 +2,13 @@ import type {
   LocalBusiness,
   WebSite,
   WebPage,
-  FAQPage,
 } from "schema-dts";
 import { seoConfig } from "@/config/seo";
 
 export function SiteStructuredData() {
   const schemaGraph: {
     "@context": "https://schema.org";
-    "@graph": (LocalBusiness | WebSite | WebPage | FAQPage)[];
+    "@graph": (LocalBusiness | WebSite | WebPage)[];
   } = {
     "@context": "https://schema.org",
     "@graph": [
@@ -31,7 +30,9 @@ export function SiteStructuredData() {
         priceRange: seoConfig.priceRange,
         currenciesAccepted: "INR",
         paymentAccepted: "Cash, UPI, Net Banking",
-        hasMap: "https://www.google.com/maps/search/?api=1&query=Galleria+Market+DLF+Phase+4+Gurgaon",
+        hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+          `${seoConfig.address.streetAddress}, ${seoConfig.address.addressLocality}, ${seoConfig.address.addressRegion} ${seoConfig.address.postalCode}, India`
+        )}`,
         knowsAbout: [
           "Vape Shop Gurgaon",
           "Vape Shop in Gurgaon",
@@ -108,18 +109,6 @@ export function SiteStructuredData() {
         },
         description: seoConfig.description,
         inLanguage: "en-IN",
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${seoConfig.siteUrl}/#faqpage`,
-        mainEntity: seoConfig.faqs.map((faq) => ({
-          "@type": "Question",
-          name: faq.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: faq.answer,
-          },
-        })),
       },
     ],
   };

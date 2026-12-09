@@ -59,7 +59,7 @@ export default function ContactPage() {
     "url": `${seoConfig.siteUrl}/contact`,
     "description": "Fastest way to reach Vape Shop Gurgaon is WhatsApp. Store located at 2, 1st Street, Basai Village, Sector 37C, Gurugram.",
     "mainEntity": {
-      "@type": "VapeStore",
+      "@type": "Store",
       "name": seoConfig.shortName,
       "telephone": seoConfig.phone,
       "address": {

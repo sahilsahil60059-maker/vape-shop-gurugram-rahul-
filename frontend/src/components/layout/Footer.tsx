@@ -36,15 +36,15 @@ const categories = [
 ];
 
 const expressHubs = [
-  { name: "Vape Delivery DLF Phase 1-5 (25-35 Mins)" },
-  { name: "Vape Shop Cyber City & Cyber Hub" },
-  { name: "Vape Delivery Golf Course Road" },
-  { name: "Vape Store Sohna Road & Sector 48" },
-  { name: "Vape Shop Sector 29 & Sector 43" },
-  { name: "Same-Day Delivery MG Road & Galleria" },
-  { name: "Vape Delivery Nirvana Country & South City" },
-  { name: "Vape Delivery New Gurgaon (Sector 82-95)" },
-  { name: "Vape Shop Ambience Island & NH-8" },
+  { name: "Vape Delivery DLF Phase 1-5 (25-35 Mins)", slug: "dlf-phase-1" },
+  { name: "Vape Shop Cyber City & Cyber Hub", slug: "cyber-city" },
+  { name: "Vape Delivery Golf Course Road", slug: "golf-course-road" },
+  { name: "Vape Store Sohna Road & Sector 48", slug: "sohna-road" },
+  { name: "Vape Shop Sector 29 & Sector 43", slug: "sector-29" },
+  { name: "Same-Day Delivery MG Road & Galleria", slug: "mg-road" },
+  { name: "Vape Delivery Nirvana Country & South City", slug: "nirvana-country" },
+  { name: "Vape Delivery New Gurgaon (Sector 82-95)", slug: "sector-82" },
+  { name: "Vape Shop Ambience Island & NH-8", slug: "ambience-island" },
 ];
 
 const trendingSearches = [
@@ -168,9 +168,14 @@ export function Footer() {
             </h3>
             <ul className="space-y-1.5 text-[11px] text-slate-400">
               {expressHubs.map((hub, i) => (
-                <li key={i} className="flex items-start gap-1.5 hover:text-[#84cc16] transition-colors cursor-pointer">
-                  <MapPin className="w-3 h-3 text-[#84cc16] shrink-0 mt-0.5" />
-                  <span>{hub.name}</span>
+                <li key={i}>
+                  <Link
+                    href={`/locations/${hub.slug}`}
+                    className="flex items-start gap-1.5 hover:text-[#84cc16] transition-colors"
+                  >
+                    <MapPin className="w-3 h-3 text-[#84cc16] shrink-0 mt-0.5" />
+                    <span>{hub.name}</span>
+                  </Link>
                 </li>
               ))}
             </ul>

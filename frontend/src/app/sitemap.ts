@@ -5,7 +5,7 @@ import { all20Blogs } from "@/config/blogs";
 import { gurgaon50Locations } from "@/config/locations";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const currentDate = new Date("2026-11-26");
+  const currentDate = new Date("2026-12-09");
 
   // Core Pages (4)
   const coreRoutes = [

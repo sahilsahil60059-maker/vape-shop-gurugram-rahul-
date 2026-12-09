@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  const title = `${post.title} | Vape Shop Gurgaon`;
+  const title = post.title;
   const description = post.excerpt;
   const canonicalUrl = `${seoConfig.siteUrl}/blog/${post.slug}`;
 
