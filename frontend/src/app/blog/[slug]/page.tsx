@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { all20Blogs, BlogPost } from "@/config/blogs";
+import { allProducts } from "@/config/products";
 import { seoConfig } from "@/config/seo";
 import {
   ArrowLeft,
@@ -99,14 +100,30 @@ export default async function BlogDetailPage({ params }: Props) {
     .filter((b) => b.slug !== post.slug)
     .slice(0, 4);
 
-  // Schema.org Structured Data
+  // Match relevant products based on blog title/category to make each article uniquely useful
+  const titleLower = post.title.toLowerCase();
+  const matchedProducts = allProducts
+    .filter((p) => {
+      if (titleLower.includes("caliburn")) return p.brand === "UWELL";
+      if (titleLower.includes("vaporesso") || titleLower.includes("xros")) return p.brand === "VAPORESSO";
+      if (titleLower.includes("lost mary")) return p.brand === "LOST MARY";
+      if (titleLower.includes("nasty")) return p.brand === "NASTY";
+      if (titleLower.includes("elf") || titleLower.includes("bc5000")) return p.brand === "ELFBAR";
+      if (post.category === "E-Liquids") return p.category === "Premium E-Liquids";
+      if (post.category === "Device Reviews") return p.category === "Pod Systems" || p.category === "Disposable Vapes";
+      return true;
+    })
+    .slice(0, 3);
+
+  // Schema.org Structured Data (with required image field for Google Rich Results)
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": post.title,
     "description": post.excerpt,
+    "image": `${seoConfig.siteUrl}/og-image.jpg`,
     "datePublished": "2026-11-20T10:00:00+05:30",
-    "dateModified": "2026-11-26T10:00:00+05:30",
+    "dateModified": "2026-12-09T10:00:00+05:30",
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": `${seoConfig.siteUrl}/blog/${post.slug}`,
@@ -208,42 +225,59 @@ export default async function BlogDetailPage({ params }: Props) {
               {post.excerpt}
             </p>
 
-            {/* Content Body */}
+            {/* Content Body (Category & Topic Specific to avoid duplicate content across 20 posts) */}
             <div className="space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed font-normal pt-2">
               <h2 className="text-lg sm:text-xl font-black text-[#192e42] tracking-tight pt-2">
-                Understanding Genuine Vaping in Gurgaon
+                {post.category === "Buying Guides" && `Buyer's Checklist: ${post.title}`}
+                {post.category === "Device Reviews" && `Hands-On Performance & Specs: ${post.title}`}
+                {post.category === "Gurgaon Delivery" && `Gurgaon Express Dispatch & Coverage: ${post.title}`}
+                {post.category === "E-Liquids" && `Flavor, Nicotine & Coil Guide: ${post.title}`}
               </h2>
               <p>
-                When searching for authentic vape products across Gurugram—from DLF Phase 1-5, Cyber City, and Golf Course Road to Sohna Road and New Gurgaon—the foremost priority is verifying device authenticity. The Indian market frequently experiences unauthorized clone devices that lack battery temperature control and proper nicotine salt e-liquid certifications.
-              </p>
-              <p>
-                At Vape Shop Gurgaon, every disposable vape, refillable pod kit, and nicotine salt bottle features manufacturer-sealed tamper-evident security labels with scannable scratch-off QR codes. Scanning these directly on brand official verification portals (such as Elfbar, Lost Mary, Uwell, and Vaporesso) confirms 100% genuine factory hardware.
+                {post.excerpt} At <strong>Vape Shop Gurgaon</strong> (dispatched from Sector 37C, Gurugram 122001), every device and e-liquid discussed in this guide includes manufacturer-sealed tamper-evident packaging with a scannable scratch-off QR code so you can verify authenticity on the brand&apos;s official portal before use.
               </p>
 
               <h2 className="text-lg sm:text-xl font-black text-[#192e42] tracking-tight pt-3">
-                Key Factors When Selecting Devices
+                {post.category === "Gurgaon Delivery"
+                  ? "Local Sectors & Discreet Doorstep Delivery"
+                  : "Key Technical & Safety Factors"}
               </h2>
               <ul className="space-y-2 pl-4 list-disc marker:text-emerald-600">
                 <li>
-                  <strong>Puff Count vs. Battery Longevity:</strong> High-capacity devices (10,000 to 50,000 puffs) like the Nasty Bolt 50K or Bang Box 30K provide extended value with rechargeable USB Type-C batteries.
+                  <strong>Authenticity Verification:</strong> Always scratch and scan the security hologram on brands like Elf Bar, Lost Mary, Uwell, and Vaporesso to avoid counterfeit clones.
                 </li>
                 <li>
-                  <strong>Coil Technology:</strong> Dual mesh coils provide uniform heating without burnt hits or e-liquid crystallization.
+                  <strong>{post.category === "E-Liquids" ? "Nicotine Formulation:" : "Battery & Coil Longevity:"}</strong>{" "}
+                  {post.category === "E-Liquids"
+                    ? "Choose 20mg–50mg nicotine salts for tight MTL pod kits (0.8Ω–1.2Ω) or 3mg–6mg freebase blends for higher-wattage sub-ohm tanks."
+                    : "Modern dual-mesh coil architectures maintain consistent flavor output and prevent dry hits across the full e-liquid capacity."}
                 </li>
                 <li>
-                  <strong>Nicotine Strength:</strong> Most adult users prefer 20mg to 50mg smooth nicotine salts formulated for satisfying throat hits with low vapor output.
-                </li>
-                <li>
-                  <strong>Discreet Packaging:</strong> Same-day local courier delivery packaged in unbranded, plain tamper-evident parcels ensures complete privacy.
+                  <strong>{post.category === "Gurgaon Delivery" ? "30–60 Min Coverage:" : "Gurgaon Express Fulfillment:"}</strong>{" "}
+                  Same-day courier delivery across <Link href="/locations/dlf-phase-1" className="text-emerald-700 font-semibold hover:underline">DLF Phase 1–5</Link>, <Link href="/locations/cyber-city" className="text-emerald-700 font-semibold hover:underline">Cyber City</Link>, <Link href="/locations/golf-course-road" className="text-emerald-700 font-semibold hover:underline">Golf Course Road</Link>, and <Link href="/locations/sohna-road" className="text-emerald-700 font-semibold hover:underline">Sohna Road</Link> in plain, unbranded parcels with COD &amp; UPI support.
                 </li>
               </ul>
 
-              <h2 className="text-lg sm:text-xl font-black text-[#192e42] tracking-tight pt-3">
-                Doorstep Express Delivery in Gurugram
-              </h2>
-              <p>
-                Whether you reside in high-rise condominiums on Golf Course Road, corporate offices in Cyber City, or residential sectors in Sushant Lok, our dedicated express couriers ensure 30 to 60 minute delivery. Orders placed via WhatsApp are dispatched immediately with real-time delivery rider tracking and UPI or Cash on Delivery payment options.
-              </p>
+              {matchedProducts.length > 0 && (
+                <div className="pt-3 space-y-2.5">
+                  <h2 className="text-lg sm:text-xl font-black text-[#192e42] tracking-tight">
+                    Recommended Products Related to This Guide
+                  </h2>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    {matchedProducts.map((item) => (
+                      <Link
+                        key={item.id}
+                        href={`/products/${item.slug}`}
+                        className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#84cc16] hover:bg-white transition space-y-1 block"
+                      >
+                        <div className="text-[10px] font-bold uppercase text-emerald-700">{item.brand}</div>
+                        <div className="text-xs font-black text-[#192e42] line-clamp-2">{item.name}</div>
+                        <div className="text-xs font-black text-emerald-700">{item.priceFormatted}</div>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* WhatsApp Order Action Box */}

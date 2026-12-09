@@ -77,13 +77,6 @@ export function SiteStructuredData() {
           "@type": "AdministrativeArea",
           name: `${loc.name}, Gurgaon`,
         })),
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: "5.0",
-          reviewCount: "30",
-          bestRating: "5",
-          worstRating: "1",
-        },
       },
       {
         "@type": "WebSite",

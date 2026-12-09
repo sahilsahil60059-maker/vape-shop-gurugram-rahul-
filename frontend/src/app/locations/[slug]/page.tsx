@@ -107,36 +107,39 @@ export default async function LocationDetailPage({ params }: Props) {
     .filter((l) => l.slug !== loc.slug)
     .slice(0, 8);
 
-  // Schema.org Structured Data
+  // Schema.org Structured Data (Service Area linked to verified HQ Store - avoids Doorway Store Spam)
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Store",
-    "@id": `${seoConfig.siteUrl}/locations/${loc.slug}/#store`,
-    "name": `Vape Shop ${loc.shortName} - Fast Delivery`,
-    "alternateName": `Vape Store Near Me ${loc.shortName}`,
+    "@type": "Service",
+    "@id": `${seoConfig.siteUrl}/locations/${loc.slug}/#service`,
+    "name": `Express Vape Delivery in ${loc.shortName}, Gurgaon`,
+    "serviceType": "Same-Day Vape & E-Liquid Doorstep Delivery",
+    "description": loc.description,
     "url": `${seoConfig.siteUrl}/locations/${loc.slug}`,
-    "telephone": seoConfig.phone,
-    "priceRange": "₹₹",
-    "currenciesAccepted": "INR",
-    "paymentAccepted": "Cash on Delivery, UPI, Net Banking",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": `${loc.deliveryRange}, ${loc.shortName}`,
-      "addressLocality": "Gurgaon",
-      "addressRegion": "Haryana",
-      "postalCode": loc.pincode,
-      "addressCountry": "IN",
+    "provider": {
+      "@type": "Store",
+      "@id": `${seoConfig.siteUrl}/#store`,
+      "name": seoConfig.shortName,
+      "telephone": seoConfig.phone,
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": seoConfig.address.streetAddress,
+        "addressLocality": seoConfig.address.addressLocality,
+        "addressRegion": seoConfig.address.addressRegion,
+        "postalCode": seoConfig.address.postalCode,
+        "addressCountry": seoConfig.address.addressCountry,
+      },
     },
     "areaServed": {
-      "@type": "AdministrativeArea",
-      "name": loc.name,
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5.0",
-      "reviewCount": "28",
-      "bestRating": "5",
-      "worstRating": "1",
+      "@type": "Place",
+      "name": `${loc.name} (PIN ${loc.pincode})`,
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": loc.shortName,
+        "addressRegion": "Haryana",
+        "postalCode": loc.pincode,
+        "addressCountry": "IN",
+      },
     },
   };
 
@@ -335,6 +338,34 @@ export default async function LocationDetailPage({ params }: Props) {
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+
+          {/* Local Delivery Guide & Sector-Specific FAQs (Unique Value for Google Helpful Content) */}
+          <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-2xs space-y-4">
+            <h2 className="text-base sm:text-lg font-black text-[#192e42]">
+              How Express Vape Delivery Works in {loc.shortName} (PIN {loc.pincode})
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Customers near <strong>{loc.hotspots.join(", ")}</strong> receive priority dispatch from our Sector 37C Gurugram fulfillment hub with an estimated arrival window of <strong>{loc.dispatchTime}</strong>. Every disposable vape, pod system, and nicotine salt bottle arrives factory-sealed with scratch-off QR verification and plain unbranded outer packaging.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1">
+                <h3 className="text-xs font-black text-[#192e42]">
+                  How fast is delivery to {loc.shortName}?
+                </h3>
+                <p className="text-[11px] text-slate-600 leading-relaxed">
+                  Orders for {loc.deliveryRange} (PIN {loc.pincode}) are typically delivered within {loc.dispatchTime} between 10:00 AM and 11:30 PM daily.
+                </p>
+              </div>
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1">
+                <h3 className="text-xs font-black text-[#192e42]">
+                  Which payment options are accepted in {loc.shortName}?
+                </h3>
+                <p className="text-[11px] text-slate-600 leading-relaxed">
+                  Both Cash on Delivery (COD) and instant UPI (GPay, PhonePe, Paytm) are accepted at your doorstep in {loc.shortName} after seal inspection.
+                </p>
+              </div>
             </div>
           </div>
 
