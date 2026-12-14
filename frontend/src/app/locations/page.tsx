@@ -125,7 +125,7 @@ export default function LocationsPage() {
             <Zap className="w-3.5 h-3.5 text-[#84cc16] fill-current" />
             <span>Local Express Hub Network</span>
             <span className="text-slate-400">•</span>
-            <span className="text-emerald-700 font-bold">125 Active Gurgaon Corridors &amp; Sectors</span>
+            <span className="text-emerald-700 font-bold">{gurgaon50Locations.length} Active Gurgaon Corridors &amp; Sectors</span>
           </div>
 
           {/* Primary SEO H1 */}
@@ -138,7 +138,7 @@ export default function LocationsPage() {
 
           {/* Description */}
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-            We operate 125 dedicated local logistics corridors across Gurugram to guarantee 15 to 45 minutes doorstep courier delivery. Select your neighborhood below to view specific pincode coverage, estimated dispatch times, and available inventory.
+            We operate {gurgaon50Locations.length} dedicated local logistics corridors across Gurugram to guarantee 15 to 45 minutes doorstep courier delivery. Select your neighborhood below to view specific pincode coverage, estimated dispatch times, and available inventory.
           </p>
         </div>
 

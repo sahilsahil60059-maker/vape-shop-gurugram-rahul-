@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { seoConfig } from "@/config/seo";
+import { gurgaon50Locations } from "@/config/locations";
 import { MapPin, Clock, MessageCircle } from "lucide-react";
 
 export function CoverageSection() {
@@ -74,7 +76,7 @@ export function CoverageSection() {
 
         {/* Coverage Note */}
         <div className="mt-6 text-center text-xs text-slate-600 bg-white p-3.5 rounded-xl border border-slate-200 max-w-xl mx-auto shadow-2xs">
-          📍 Don’t see your exact gated society or sector listed? We cover <strong>all 115+ sectors</strong> of Gurugram.
+          📍 Don’t see your exact gated society or sector listed? We cover <strong>all {gurgaon50Locations.length} sectors &amp; hubs</strong> of Gurugram.
           <a
             href={`https://wa.me/${seoConfig.whatsappNumber}?text=${encodeURIComponent(
               "Hi, I want to check delivery time for my specific Gurgaon address."
@@ -87,6 +89,38 @@ export function CoverageSection() {
           >
             Share Location on WhatsApp
           </a>
+        </div>
+
+        {/* All Gurgaon Sectors & Areas Crawlable SEO Directory */}
+        <div className="mt-8 bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-2xs space-y-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <h3 className="text-sm sm:text-base font-black text-[#192e42]">
+                All Gurgaon Areas &amp; Sectors — Same-Day Vape Delivery ({gurgaon50Locations.length} Hubs)
+              </h3>
+              <p className="text-[11px] text-slate-500">
+                Select your Gurgaon sector or locality for local dispatch times, pin code coverage, and doorstep delivery.
+              </p>
+            </div>
+            <Link
+              href="/locations"
+              className="text-xs font-bold text-emerald-700 hover:underline shrink-0"
+            >
+              View Full Locations Directory &rarr;
+            </Link>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            {gurgaon50Locations.map((hub) => (
+              <Link
+                key={hub.slug}
+                href={`/locations/${hub.slug}`}
+                className="px-2 py-1 rounded-md bg-slate-50 hover:bg-[#84cc16]/15 border border-slate-200 hover:border-[#84cc16] text-[11px] font-medium text-slate-700 hover:text-[#192e42] transition"
+              >
+                Vape Shop in {hub.shortName}
+              </Link>
+            ))}
+          </div>
         </div>
 
       </div>

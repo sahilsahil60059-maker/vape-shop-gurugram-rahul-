@@ -47,6 +47,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
+    keywords: [
+      `Vape Shop in ${loc.shortName}`,
+      `Vape Shop near ${loc.shortName} Gurgaon`,
+      `Vape Delivery ${loc.shortName} Gurugram`,
+      `Buy Disposable Vape ${loc.shortName} ${loc.pincode}`,
+      `Best Vape Store ${loc.name}`,
+      "Vape Shop Gurgaon",
+      "Same Day Vape Delivery Gurgaon",
+    ],
     alternates: {
       canonical: canonicalUrl,
     },
@@ -102,10 +111,13 @@ export default async function LocationDetailPage({ params }: Props) {
   // Related products preview (top 6 bestsellers)
   const featuredProducts = allProducts.slice(0, 6);
 
-  // Other nearby locations for internal SEO linking
-  const nearbyLocations = gurgaon50Locations
-    .filter((l) => l.slug !== loc.slug)
-    .slice(0, 8);
+  // Circular adjacent locations so EVERY one of the 126 sector pages gets equal internal SEO links
+  const currentIdx = gurgaon50Locations.findIndex((l) => l.slug === loc.slug);
+  const totalLocs = gurgaon50Locations.length;
+  const nearbyLocations: LocationHub[] = [];
+  for (let offset = 1; offset <= 10 && offset < totalLocs; offset++) {
+    nearbyLocations.push(gurgaon50Locations[(currentIdx + offset) % totalLocs]);
+  }
 
   // Schema.org Structured Data (Service Area linked to verified HQ Store - avoids Doorway Store Spam)
   const jsonLd = {
