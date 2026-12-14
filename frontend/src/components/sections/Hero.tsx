@@ -66,7 +66,7 @@ export function HeroSection() {
 
               {/* Subtitle with Compact Font */}
               <p className="text-xs text-slate-600 leading-relaxed font-normal max-w-xl">
-                Looking for a verified <strong className="text-[#192e42] font-semibold">vape shop in Gurgaon</strong>? Get 100% genuine disposable vapes (Elf Bar, Lost Mary, iGET, Nasty Bolt), refillable pod kits (Caliburn, Vaporesso), coils, and premium imported nicotine salts delivered within 30-60 minutes across all Gurugram sectors.
+                Looking for a verified <strong className="text-[#192e42] font-semibold">vape shop in Gurgaon</strong>? Get 100% genuine disposable vapes (Elf Bar, Lost Mary, iGET, Nasty Bolt), refillable pod kits (Caliburn, Vaporesso), coils, and premium imported nicotine salts delivered within 30-60 minutes across all Gurugram sectors from our main store at <strong className="text-[#192e42] font-semibold">2, 1st Street, Basai Village, Sector 37C, Gurugram 122001</strong>.
               </p>
 
               {/* Action Buttons (Compact) */}

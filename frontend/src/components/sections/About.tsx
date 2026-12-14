@@ -37,7 +37,7 @@ export function AboutSection() {
               </p>
 
               <p>
-                We serve customers across Gurgaon—including <strong className="text-[#192e42] font-semibold">DLF Phase 1-5, Cyber City, Golf Course Road, Sohna Road, Sector 29, Sector 43 &amp; 44, MG Road, and New Gurgaon</strong>—with fast same-day local delivery support (within 30-60 mins) and responsive assistance. Product authenticity, secure discrete packaging, and customer service are central to our approach.
+                Operating from our main hub at <strong className="text-[#192e42] font-semibold">2, 1st Street, Basai Village, Sector 37C, Gurugram, Haryana 122001</strong>, we serve customers across Gurgaon—including <strong className="text-[#192e42] font-semibold">DLF Phase 1-5, Cyber City, Golf Course Road, Sohna Road, Sector 29, Sector 43 &amp; 44, MG Road, and New Gurgaon</strong>—with fast same-day local delivery support (within 30-60 mins) and responsive assistance.
               </p>
 
               <p>

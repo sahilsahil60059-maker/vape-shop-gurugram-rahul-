@@ -361,7 +361,11 @@ export default async function LocationDetailPage({ params }: Props) {
               How Express Vape Delivery Works in {loc.shortName} (PIN {loc.pincode})
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Customers near <strong>{loc.hotspots.join(", ")}</strong> receive priority dispatch from our Sector 37C Gurugram fulfillment hub with an estimated arrival window of <strong>{loc.dispatchTime}</strong>. Every disposable vape, pod system, and nicotine salt bottle arrives factory-sealed with scratch-off QR verification and plain unbranded outer packaging.
+              Customers near <strong>{loc.hotspots.join(", ")}</strong> receive priority dispatch from our main{" "}
+              <Link href="/" className="text-emerald-700 font-bold hover:underline">
+                Vape Shop Gurgaon
+              </Link>{" "}
+              hub (<strong>{seoConfig.address.streetAddress}, {seoConfig.address.addressLocality}, {seoConfig.address.addressRegion} {seoConfig.address.postalCode}</strong>) with an estimated arrival window of <strong>{loc.dispatchTime}</strong>. Every disposable vape, pod system, and nicotine salt bottle arrives factory-sealed with scratch-off QR verification and plain unbranded outer packaging.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
               <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1">

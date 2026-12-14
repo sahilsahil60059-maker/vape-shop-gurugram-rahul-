@@ -51,12 +51,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  // 125 Dedicated Gurgaon Local Sector & Hub Pages for "Vape Shop Near Me" & "In [Sector]"
+  // 126 Dedicated Gurgaon Local Sector & Hub Pages for "Vape Shop Near Me" & "In [Sector]"
   const locationRoutes = gurgaon50Locations.map((l) => ({
     url: `${seoConfig.siteUrl}/locations/${l.slug}`,
     lastModified: currentDate,
     changeFrequency: "weekly" as const,
-    priority: 0.85,
+    priority: 0.8,
   }));
 
   // Total: 4 + 52 + 20 + 125 = 201 Static Indexable URLs
