@@ -132,13 +132,15 @@ export default function ContactPage() {
                   Order on WhatsApp
                 </h2>
                 <div className="text-sm sm:text-base font-bold text-slate-600 pt-1">
-                  +91 {seoConfig.whatsappNumber.slice(2)}
+                  <span data-phone="">+91 {seoConfig.whatsappNumber.slice(2)}</span>
                 </div>
               </div>
 
               <div>
                 <a
                   href={whatsappUrl}
+                  data-whatsapp-link=""
+                  data-whatsapp-text="Hi Vape Shop Gurgaon, I want to inquire about vape availability and instant delivery."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#84cc16] hover:bg-[#74b810] text-[#0f1d2b] font-black text-sm tracking-wide shadow-sm hover:shadow-md transition active:scale-95"

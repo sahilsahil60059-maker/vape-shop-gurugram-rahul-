@@ -222,11 +222,13 @@ export function Footer() {
                 href={`https://wa.me/${seoConfig.whatsappNumber}?text=${encodeURIComponent(
                   "Hi, I want to inquire about vape delivery in Gurgaon."
                 )}`}
+                data-whatsapp-link=""
+                data-whatsapp-text="Hi, I want to inquire about vape delivery in Gurgaon."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#84cc16] hover:underline font-bold"
               >
-                WhatsApp Chat: +91 {seoConfig.whatsappNumber.slice(2)}
+                WhatsApp Chat: <span data-phone="">+91 {seoConfig.whatsappNumber.slice(2)}</span>
               </a>
             </span>
             <span className="flex items-center gap-1">

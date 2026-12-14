@@ -293,6 +293,8 @@ export default async function BlogDetailPage({ params }: Props) {
 
               <a
                 href={whatsappUrl}
+                data-whatsapp-link=""
+                data-whatsapp-text={`Hi Vape Shop Gurgaon, I was reading your guide "${post.title}" and would like product recommendations.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#84cc16] hover:bg-[#74b810] text-[#0f1d2b] font-black text-xs sm:text-sm shadow-sm transition active:scale-95 shrink-0"

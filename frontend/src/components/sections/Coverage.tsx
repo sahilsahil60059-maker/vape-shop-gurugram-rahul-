@@ -57,6 +57,8 @@ export function CoverageSection() {
                   href={`https://wa.me/${seoConfig.whatsappNumber}?text=${encodeURIComponent(
                     `Hi, I need vape delivery to ${loc.name}, Gurgaon.`
                   )}`}
+                  data-whatsapp-link=""
+                  data-whatsapp-text={`Hi, I need vape delivery to ${loc.name}, Gurgaon.`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 hover:text-[#192e42] transition"
@@ -77,6 +79,8 @@ export function CoverageSection() {
             href={`https://wa.me/${seoConfig.whatsappNumber}?text=${encodeURIComponent(
               "Hi, I want to check delivery time for my specific Gurgaon address."
             )}`}
+            data-whatsapp-link=""
+            data-whatsapp-text="Hi, I want to check delivery time for my specific Gurgaon address."
             target="_blank"
             rel="noopener noreferrer"
             className="text-emerald-700 font-bold hover:underline ml-1"

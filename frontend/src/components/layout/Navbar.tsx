@@ -94,6 +94,8 @@ export function Navbar() {
             {/* Neon Green WhatsApp Button */}
             <a
               href={whatsappUrl}
+              data-whatsapp-link=""
+              data-whatsapp-text={seoConfig.whatsappMessage}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-lg bg-[#84cc16] hover:bg-[#74b810] text-[#0f1d2b] font-black text-xs sm:text-sm shadow-md shadow-[#84cc16]/20 transition-all transform hover:scale-[1.02] active:scale-95"

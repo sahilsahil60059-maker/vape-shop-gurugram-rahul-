@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "./globals.css";
 import { seoConfig } from "@/config/seo";
 import { SiteStructuredData } from "@/components/seo/JsonLd";
+import { DynamicContactSync } from "@/components/seo/DynamicContactSync";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloatingBtn } from "@/components/ui/WhatsAppFloatingBtn";
@@ -105,6 +107,12 @@ export default function RootLayout({
         </main>
         <Footer />
         <WhatsAppFloatingBtn />
+        <DynamicContactSync />
+        <Script
+          src="https://analog-mediumvioletred-starling-21.hostingersite.com/embed.js"
+          data-site="vape-shop-gurgon-rahul"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );

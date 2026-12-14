@@ -333,6 +333,8 @@ export default async function ProductDetailPage({ params }: Props) {
               <div className="pt-2">
                 <a
                   href={whatsappUrl}
+                  data-whatsapp-link=""
+                  data-whatsapp-text={`Hi, I want to order "${product.name}" (${product.priceFormatted}) with express delivery in Gurgaon.`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-xl bg-[#84cc16] hover:bg-[#74b810] text-[#0f1d2b] font-black text-sm shadow-md shadow-[#84cc16]/20 transition-all transform hover:scale-[1.01] active:scale-95"

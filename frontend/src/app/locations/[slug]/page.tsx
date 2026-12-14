@@ -221,6 +221,8 @@ export default async function LocationDetailPage({ params }: Props) {
             <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <a
                 href={whatsappUrl}
+                data-whatsapp-link=""
+                data-whatsapp-text={`Hi Vape Shop Gurgaon, I want to order authentic vapes for express delivery to ${loc.shortName} (PIN: ${loc.pincode}).`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#84cc16] hover:bg-[#74b810] text-[#0f1d2b] font-black text-sm tracking-wide shadow-sm hover:shadow-md transition active:scale-95"

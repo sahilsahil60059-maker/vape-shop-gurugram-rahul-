@@ -134,6 +134,8 @@ export function HeroSection() {
 
                 <a
                   href={whatsappUrl}
+                  data-whatsapp-link=""
+                  data-whatsapp-text={seoConfig.whatsappMessage}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-3 py-1 rounded-md bg-[#84cc16] hover:bg-[#74b810] text-[#0f1d2b] text-[11px] font-black transition shadow-sm active:scale-95"

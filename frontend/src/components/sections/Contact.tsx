@@ -52,11 +52,13 @@ export function ContactSection() {
                   <strong className="text-[#192e42] block font-bold">WhatsApp Support:</strong>
                   <a
                     href={whatsappUrl}
+                    data-whatsapp-link=""
+                    data-whatsapp-text="Hi, I want to inquire about vape availability and express delivery in Gurgaon."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-emerald-700 transition text-[#192e42] font-semibold"
                   >
-                    Chat on WhatsApp (+91 {seoConfig.whatsappNumber.slice(2)})
+                    Chat on WhatsApp (<span data-phone="">+91 {seoConfig.whatsappNumber.slice(2)}</span>)
                   </a>
                 </div>
               </div>
@@ -83,6 +85,8 @@ export function ContactSection() {
             <div className="pt-2">
               <a
                 href={whatsappUrl}
+                data-whatsapp-link=""
+                data-whatsapp-text="Hi, I want to inquire about vape availability and express delivery in Gurgaon."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#84cc16] hover:bg-[#74b810] text-[#0f1d2b] font-black text-xs sm:text-sm shadow-md transition active:scale-95"

@@ -201,6 +201,8 @@ export function ProductsSection() {
                   <div className="mt-2.5 space-y-1">
                     <a
                       href={whatsappOrderUrl}
+                      data-whatsapp-link=""
+                      data-whatsapp-text={`Hi, I want to order ${p.name} (Price: ${p.priceFormatted}) in Gurgaon.`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-full flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-lg bg-[#84cc16] hover:bg-[#74b810] text-[#0f1d2b] font-black text-xs shadow-2xs transition active:scale-95"
@@ -232,6 +234,8 @@ export function ProductsSection() {
               href={`https://wa.me/${seoConfig.whatsappNumber}?text=${encodeURIComponent(
                 "Hi, I want to inquire about custom vape model availability in Gurgaon."
               )}`}
+              data-whatsapp-link=""
+              data-whatsapp-text="Hi, I want to inquire about custom vape model availability in Gurgaon."
               target="_blank"
               rel="noopener noreferrer"
               className="text-emerald-700 font-bold hover:underline ml-1"

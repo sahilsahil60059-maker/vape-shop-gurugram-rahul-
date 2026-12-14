@@ -23,6 +23,8 @@ export function WhatsAppFloatingBtn() {
     <div className="fixed bottom-5 right-5 z-50 flex items-center">
       <a
         href={whatsappUrl}
+        data-whatsapp-link=""
+        data-whatsapp-text={seoConfig.whatsappMessage}
         target="_blank"
         rel="noopener noreferrer"
         className="group flex items-center gap-2 bg-[#84cc16] hover:bg-[#74b810] text-[#0f1d2b] font-black px-4 py-3 rounded-full shadow-2xl transition-all transform hover:scale-105 active:scale-95 animate-bounce duration-1000"

@@ -219,6 +219,8 @@ export default function LocationsPage() {
 
                   <a
                     href={whatsappHubUrl}
+                    data-whatsapp-link=""
+                    data-whatsapp-text={`Hi, I want to order vape delivery to ${hub.name} (PIN: ${hub.pincode}).`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#84cc16] hover:bg-[#74b810] text-[#0f1d2b] font-black text-xs shadow-2xs transition active:scale-95"
@@ -249,6 +251,8 @@ export default function LocationsPage() {
             href={`https://wa.me/${seoConfig.whatsappNumber}?text=${encodeURIComponent(
               "Hi, I want to confirm if you deliver to my location in Gurgaon."
             )}`}
+            data-whatsapp-link=""
+            data-whatsapp-text="Hi, I want to confirm if you deliver to my location in Gurgaon."
             target="_blank"
             rel="noopener noreferrer"
             className="px-5 py-2.5 rounded-xl bg-[#84cc16] hover:bg-[#74b810] text-[#0f1d2b] font-black text-xs shadow-sm transition active:scale-95 shrink-0 text-center"
